@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Study Helper</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #121212;
+    color: white;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    background: #00adb5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#area {
+    margin-top: 20px;
+    font-size: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📚 Study Helper</h1>
+
+<button onclick="saludo()">Saludo</button>
+<button onclick="numero()">Número random</button>
+<button onclick="agregarTarea()">Agregar tarea</button>
+
+<div id="area"></div>
+
+<script>
+
+// CARGAR TAREAS GUARDADAS
+let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+mostrarTareas();
+
+// FUNCIONES
+function saludo() {
+    document.getElementById("area").innerText = "Sigue estudiando, vas bien 😎";
+}
+
+function numero() {
+    let num = Math.floor(Math.random() * 100);
+    document.getElementById("area").innerText = "Número: " + num;
+}
+
+// AGREGAR TAREA
+function agregarTarea() {
+    let tarea = prompt("Escribe tu tarea:");
+
+    if (tarea) {
+        tareas.push(tarea);
+
+        // GUARDAR
+        localStorage.setItem("tareas", JSON.stringify(tareas));
+
+        mostrarTareas();
+    }
+}
+
+// MOSTRAR TAREAS
+function mostrarTareas() {
+    let texto = "📌 Tus tareas:\n";
+
+    for (let i = 0; i < tareas.length; i++) {
+        texto += "- " + tareas[i] + "\n";
+    }
+
+    document.getElementById("area").innerText = texto;
+}
+
+</script>
+
+</body>
+</html>
